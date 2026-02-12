@@ -23,23 +23,24 @@ export default function CreditDebt() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header with tabs */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex rounded-lg shadow-sm bg-white">
+          <div className="inline-flex rounded-lg shadow-md bg-white border border-gray-200">
             <button
               onClick={() => setActiveTab("credit")}
-              className={`px-8 py-3 text-base font-medium rounded-l-lg transition-all ${
+              className={`px-8 py-3 text-base font-semibold rounded-l-lg transition-all duration-300 ${
                 activeTab === "credit" 
-                  ? "bg-blue-600 text-white" 
-                  : "bg-white text-gray-700 hover:bg-blue-50"
+                  ? "bg-blue-600 text-white shadow-md" 
+                  : "bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600"
               }`}
             >
               Credit Scores
             </button>
+            <div className="w-px bg-gray-200"></div>
             <button
               onClick={() => setActiveTab("debt")}
-              className={`px-8 py-3 text-base font-medium rounded-r-lg transition-all ${
+              className={`px-8 py-3 text-base font-semibold rounded-r-lg transition-all duration-300 ${
                 activeTab === "debt" 
-                  ? "bg-blue-600 text-white" 
-                  : "bg-white text-gray-700 hover:bg-blue-50"
+                  ? "bg-blue-600 text-white shadow-md" 
+                  : "bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600"
               }`}
             >
               Debt Management
@@ -50,10 +51,10 @@ export default function CreditDebt() {
         {activeTab === "credit" ? (
           <>
             {/* Section 1: Understanding Credit Score - Simplified */}
-            <div className="bg-white rounded-xl shadow-md p-8 mb-10">
+            <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-10 hover:shadow-xl transition-shadow duration-300">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <div className="inline-block bg-blue-100 p-2 rounded-lg mb-2">
+                  <div className="inline-block bg-gradient-to-br from-blue-100 to-blue-50 p-3 rounded-lg mb-3 shadow-sm">
                     <CircleDollarSign className="h-6 w-6 text-blue-600" />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-900 mb-4">
@@ -79,9 +80,9 @@ export default function CreditDebt() {
                 </div>
 
                 <div className="flex justify-center">
-                  <div className="bg-blue-600 rounded-full w-48 h-48 flex items-center justify-center relative shadow-lg">
+                  <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-full w-48 h-48 flex items-center justify-center relative shadow-xl hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 duration-300">
                     <ShieldCheck className="h-24 w-24 text-white" />
-                    <div className="absolute -top-2 -right-2 bg-white rounded-full p-2 shadow-md">
+                    <div className="absolute -top-2 -right-2 bg-white rounded-full p-2.5 shadow-lg border-2 border-blue-600">
                       <div className="text-blue-600 font-bold">750+</div>
                       <div className="text-xs text-gray-500">Excellent</div>
                     </div>
@@ -97,8 +98,8 @@ export default function CreditDebt() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {/* Payment History */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:shadow-lg">
-                <div className="bg-blue-600 p-4 flex justify-center">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 flex justify-center">
                   <Clock className="h-8 w-8 text-white" />
                 </div>
                 <div className="p-5">
@@ -109,8 +110,8 @@ export default function CreditDebt() {
               </div>
               
               {/* Credit Utilization */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:shadow-lg">
-                <div className="bg-blue-600 p-4 flex justify-center">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 flex justify-center">
                   <Wallet className="h-8 w-8 text-white" />
                 </div>
                 <div className="p-5">
@@ -121,8 +122,8 @@ export default function CreditDebt() {
               </div>
               
               {/* Credit History Length */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:shadow-lg">
-                <div className="bg-blue-600 p-4 flex justify-center">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 flex justify-center">
                   <Hourglass className="h-8 w-8 text-white" />
                 </div>
                 <div className="p-5">
@@ -133,8 +134,8 @@ export default function CreditDebt() {
               </div>
               
               {/* Credit Mix */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all hover:shadow-lg">
-                <div className="bg-blue-600 p-4 flex justify-center">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 flex justify-center">
                   <BarChart4 className="h-8 w-8 text-white" />
                 </div>
                 <div className="p-5">
@@ -148,10 +149,10 @@ export default function CreditDebt() {
         ) : (
           <>
             {/* Debt Management Section */}
-            <div className="bg-white rounded-xl shadow-md p-8 mb-10">
+            <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-10 hover:shadow-xl transition-shadow duration-300">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <div className="inline-block bg-blue-100 p-2 rounded-lg mb-2">
+                  <div className="inline-block bg-gradient-to-br from-blue-100 to-blue-50 p-3 rounded-lg mb-3 shadow-sm">
                     <HandCoins className="h-6 w-6 text-blue-600" />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-900 mb-4">
@@ -163,7 +164,7 @@ export default function CreditDebt() {
                 </div>
 
                 <div className="flex justify-center">
-                  <div className="bg-blue-600 rounded-full w-48 h-48 flex items-center justify-center relative shadow-lg">
+                  <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-full w-48 h-48 flex items-center justify-center relative shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
                     <HandCoins className="h-24 w-24 text-white" />
                   </div>
                 </div>
@@ -173,7 +174,7 @@ export default function CreditDebt() {
             {/* Debt Repayment Methods - Simplified and Visual */}
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               {/* Avalanche Method */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <div className="p-6">
                   <div className="h-48 flex justify-center items-center mb-4">
                     <Lottie animationData={DebtHigh} style={{ height: 150 }} />
@@ -190,7 +191,7 @@ export default function CreditDebt() {
               </div>
               
               {/* Snowball Method */}
-              <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all">
+              <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <div className="p-6">
                   <div className="h-48 flex justify-center items-center mb-4">
                     <Lottie animationData={DebtSmall} style={{ height: 150 }} />
@@ -208,7 +209,7 @@ export default function CreditDebt() {
             </div>
 
             {/* Simple Example */}
-            <div className="bg-blue-600 rounded-xl shadow-md p-8 text-white">
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-lg p-8 text-white border border-blue-500 hover:shadow-xl transition-shadow duration-300">
               <h3 className="text-xl font-bold mb-4 text-center">Example: How Each Method Works</h3>
               
               <div className="grid md:grid-cols-2 gap-8">
