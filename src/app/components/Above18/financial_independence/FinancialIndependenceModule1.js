@@ -71,23 +71,43 @@ export default function FinancialIndependenceModule1() {
   
     {/* Information boxes at the bottom */}
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6 md:px-20 mt-10 pt-2">
-    {incomeSources.map((source, index) => (
+    {incomeSources.map((source, index) => {
+      const gradients = [
+        'from-indigo-100 to-indigo-50',
+        'from-cyan-100 to-cyan-50',
+        'from-violet-100 to-violet-50',
+        'from-fuchsia-100 to-fuchsia-50',
+        'from-sky-100 to-sky-50',
+        'from-purple-100 to-purple-50'
+      ];
+      const borderColors = [
+        'border-indigo-300',
+        'border-cyan-300',
+        'border-violet-300',
+        'border-fuchsia-300',
+        'border-sky-300',
+        'border-purple-300'
+      ];
+      return (
         <motion.div 
           key={index} 
-          whileHover={{ scale: 1.05 }} 
-          transition={{ type: "spring", stiffness: 300 }}
+          whileHover={{ scale: 1.05, y: -8 }} 
+          transition={{ type: "spring", stiffness: 300, damping: 10 }}
         >
-          <Card className="p-6 shadow-lg bg-white rounded-lg border-l-[8px] border-amber-500">
+          <Card className={`p-6 shadow-lg bg-gradient-to-br ${gradients[index % 6]} rounded-xl border-2 ${borderColors[index % 6]} hover:shadow-xl transition-shadow duration-300`}>
             <CardContent className="flex items-center space-x-4">
-              {source.icon}
+              <div className="flex-shrink-0 p-3 rounded-lg bg-white shadow-md">
+                {source.icon}
+              </div>
               <div>
-                <h2 className="text-xl font-semibold">{source.title}</h2>
-                <p className="text-gray-600">{source.description}</p>
+                <h2 className="text-xl font-semibold text-gray-900">{source.title}</h2>
+                <p className="text-gray-600 text-sm">{source.description}</p>
               </div>
             </CardContent>
           </Card>
         </motion.div>
-      ))}
+      );
+    })}
     </div>
   </div>
   
