@@ -62,33 +62,35 @@ export default function CreditDebt2() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header with tabs */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-lg shadow-sm bg-white">
+          <div className="inline-flex rounded-lg shadow-md bg-white border border-gray-200">
             <button
               onClick={() => setActiveTab("types")}
-              className={`px-6 py-3 text-base font-medium rounded-l-lg transition-all ${
+              className={`px-6 py-3 text-base font-semibold rounded-l-lg transition-all duration-300 ${
                 activeTab === "types" 
-                  ? "bg-blue-600 text-white" 
-                  : "bg-white text-gray-700 hover:bg-blue-50"
+                  ? "bg-blue-600 text-white shadow-md" 
+                  : "bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600"
               }`}
             >
               Types of Debt
             </button>
+            <div className="w-px bg-gray-200"></div>
             <button
               onClick={() => setActiveTab("interest")}
-              className={`px-6 py-3 text-base font-medium transition-all ${
+              className={`px-6 py-3 text-base font-semibold transition-all duration-300 ${
                 activeTab === "interest" 
-                  ? "bg-blue-600 text-white" 
-                  : "bg-white text-gray-700 hover:bg-blue-50"
+                  ? "bg-blue-600 text-white shadow-md" 
+                  : "bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600"
               }`}
             >
               Interest & Fees
             </button>
+            <div className="w-px bg-gray-200"></div>
             <button
               onClick={() => setActiveTab("tips")}
-              className={`px-6 py-3 text-base font-medium rounded-r-lg transition-all ${
+              className={`px-6 py-3 text-base font-semibold rounded-r-lg transition-all duration-300 ${
                 activeTab === "tips" 
-                  ? "bg-blue-600 text-white" 
-                  : "bg-white text-gray-700 hover:bg-blue-50"
+                  ? "bg-blue-600 text-white shadow-md" 
+                  : "bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600"
               }`}
             >
               Credit Card Tips
@@ -97,7 +99,7 @@ export default function CreditDebt2() {
         </div>
 
         {activeTab === "types" && (
-          <div className="bg-white rounded-xl shadow-md p-8 mb-10">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-10 hover:shadow-xl transition-shadow duration-300">
             <div className="flex flex-col items-center text-center mb-8">
               <h2 className="text-3xl font-bold text-blue-800 mb-4">Good Debt vs. Bad Debt</h2>
               <p className="text-gray-600 max-w-3xl">
@@ -108,13 +110,13 @@ export default function CreditDebt2() {
             
             <div className="grid md:grid-cols-2 gap-6">
               {/* Good Debt */}
-              <div className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden">
+              <div className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div 
-                  className="p-4 bg-blue-100 flex justify-between items-center cursor-pointer"
+                  className="p-4 bg-gradient-to-r from-blue-100 to-blue-50 flex justify-between items-center cursor-pointer hover:from-blue-150"
                   onClick={() => toggleDebt("good")}
                 >
                   <div className="flex items-center">
-                    <div className="bg-blue-600 p-2 rounded-full mr-3">
+                    <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-2.5 rounded-full mr-3 shadow-md">
                       <Home className="h-6 w-6 text-white" />
                     </div>
                     <h3 className="text-xl font-semibold text-blue-800">Good Debt</h3>
@@ -155,13 +157,13 @@ export default function CreditDebt2() {
               </div>
               
               {/* Bad Debt */}
-              <div className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden">
+              <div className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div 
-                  className="p-4 bg-blue-100 flex justify-between items-center cursor-pointer"
+                  className="p-4 bg-gradient-to-r from-blue-100 to-blue-50 flex justify-between items-center cursor-pointer hover:from-blue-150"
                   onClick={() => toggleDebt("bad")}
                 >
                   <div className="flex items-center">
-                    <div className="bg-blue-600 p-2 rounded-full mr-3">
+                    <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-2.5 rounded-full mr-3 shadow-md">
                       <CreditCard className="h-6 w-6 text-white" />
                     </div>
                     <h3 className="text-xl font-semibold text-blue-800">Bad Debt</h3>
@@ -205,7 +207,7 @@ export default function CreditDebt2() {
         )}
 
         {activeTab === "interest" && (
-          <div className="bg-white rounded-xl shadow-md p-8 mb-10">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-10 hover:shadow-xl transition-shadow duration-300">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-3xl font-bold text-blue-800 mb-4">
@@ -215,7 +217,7 @@ export default function CreditDebt2() {
                   Credit cards can be useful tools, but they come with costs you should understand.
                 </p>
                 
-                <div className="bg-blue-50 p-5 rounded-lg mb-6">
+                <div className="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 p-5 rounded-lg mb-6 shadow-sm hover:shadow-md transition-shadow duration-300">
                   <h3 className="text-lg font-semibold text-blue-800 flex items-center mb-3">
                     <Percent className="mr-2 h-5 w-5" /> Interest Rates
                   </h3>
@@ -226,7 +228,7 @@ export default function CreditDebt2() {
                   </div>
                 </div>
                 
-                <div className="bg-blue-50 p-5 rounded-lg">
+                <div className="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
                   <h3 className="text-lg font-semibold text-blue-800 flex items-center mb-3">
                     <Info className="mr-2 h-5 w-5" /> Common Fees
                   </h3>
@@ -251,13 +253,13 @@ export default function CreditDebt2() {
                 </div>
               </div>
               
-              <div className="bg-blue-100 rounded-xl p-6 flex justify-center items-center">
+              <div className="bg-gradient-to-br from-blue-100 to-blue-50 border border-blue-200 rounded-xl p-6 flex justify-center items-center shadow-md">
                 <div className="text-center">
-                  <div className="w-40 h-40 rounded-full bg-blue-600 flex items-center justify-center mx-auto mb-6">
+                  <div className="w-40 h-40 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center mx-auto mb-6 shadow-lg">
                     <Percent className="h-20 w-20 text-white" />
                   </div>
                   
-                  <div className="bg-white p-4 rounded-lg shadow-md max-w-md mx-auto">
+                  <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-100 max-w-md mx-auto hover:shadow-xl transition-shadow duration-300">
                     <h3 className="font-bold text-lg text-blue-800 mb-2">Credit Card Interest Example</h3>
                     <p className="text-gray-700 mb-3">If you have ₹50,000 credit card debt at 18% APR:</p>
                     <div className="space-y-2">
@@ -282,7 +284,7 @@ export default function CreditDebt2() {
         )}
 
         {activeTab === "tips" && (
-          <div className="bg-white rounded-xl shadow-md p-8 mb-10">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-10 hover:shadow-xl transition-shadow duration-300">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-blue-800 mb-4">
                 Credit Card Tips from Financial Experts
@@ -296,12 +298,12 @@ export default function CreditDebt2() {
               {creditCardTips.map((person, index) => (
                 <Card 
                   key={index} 
-                  className="overflow-hidden bg-blue-50 border-blue-200 hover:shadow-lg transition-all cursor-pointer"
+                  className="overflow-hidden bg-blue-50 border border-blue-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                   onMouseEnter={() => setHoveredPerson(index)}
                   onMouseLeave={() => setHoveredPerson(null)}
                 >
                   <div className="p-4 text-center">
-                    <div className="w-24 h-24 mx-auto bg-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center mb-4 shadow-md">
                       {hoveredPerson === index ? (
                         <div className="w-full h-full">
                           <Lottie animationData={person.animation} loop={true} />
@@ -324,7 +326,7 @@ export default function CreditDebt2() {
               ))}
             </div>
             
-            <div className="mt-8 bg-blue-600 rounded-lg p-6 text-white">
+            <div className="mt-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white shadow-lg border border-blue-500 hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center mb-4">
                 <CalendarClock className="h-8 w-8 mr-3" />
                 <h3 className="text-xl font-semibold">Golden Rule of Credit Cards</h3>
