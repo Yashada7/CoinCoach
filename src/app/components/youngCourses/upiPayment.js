@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FaMobileAlt, FaMoneyCheckAlt, FaCheckCircle, FaTimesCircle, FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
+import LearningModule from "../LearningModule";
 
 export default function DigitalPaymentsModule({ onNext }) {
   const [selected, setSelected] = useState(null);
@@ -21,19 +22,12 @@ export default function DigitalPaymentsModule({ onNext }) {
   };
 
   return (
+    <LearningModule
+      title="Digital Payments & UPI 101"
+      description="Sending money has never been easier. Learn how UPI turned your phone into your wallet."
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4 py-8">
-      {/* 📱 Hero Section */}
-      <section className="text-center">
-        <div className="flex justify-center mb-4">
-          <FaMobileAlt className="text-5xl text-green-600" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-green-700">
-          Digital Payments & UPI 101
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Sending money has never been easier. Learn how UPI turned your phone into your wallet.
-        </p>
-      </section>
 
       {/* 💡 What is UPI */}
       <section className="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
@@ -157,5 +151,6 @@ export default function DigitalPaymentsModule({ onNext }) {
       {/* Next Button */}
     
     </div>
+    </LearningModule>
   );
 }

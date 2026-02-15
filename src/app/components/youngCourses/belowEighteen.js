@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { FaChartLine, FaLightbulb } from "react-icons/fa";
 import { useAuth } from "../../components/auth/AuthContext";
+import LearningModule from "../LearningModule";
 
-// This module is now a single learning module component, not a container
 export default function TimeValueOfMoneyModule({ onNext }) {
   const [showAnswer, setShowAnswer] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -15,17 +15,12 @@ export default function TimeValueOfMoneyModule({ onNext }) {
   };
 
   return (
-    <div className="space-y-20">
-
-      {/* 🎬 Hero Section */}
-      <section className="text-center">
-        <h1 className="text-5xl md:text-6xl font-extrabold text-purple-700 drop-shadow-sm">
-          💸 Time Value of Money
-        </h1>
-        <p className="mt-4 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-          Imagine money as a time traveler. The earlier it starts its journey, the richer it becomes. Let's explore how your 💵 turns into 💰 over time.
-        </p>
-      </section>
+    <LearningModule
+      title="Time Value of Money"
+      description="Imagine money as a time traveler. The earlier it starts its journey, the richer it becomes."
+      headingLevel={3}
+    >
+      <div className="space-y-20">
 
       {/* 💡 Core Idea */}
       <section className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border-l-[6px] border-purple-500">
@@ -124,5 +119,6 @@ export default function TimeValueOfMoneyModule({ onNext }) {
       {/* 👉 Next Button */}
      
     </div>
+    </LearningModule>
   );
 }

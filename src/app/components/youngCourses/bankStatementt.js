@@ -1,10 +1,16 @@
 "use client"
 
 import { FaFileInvoiceDollar, FaWallet } from "react-icons/fa";
+import LearningModule from "../LearningModule";
 
 export default function BankStatementModule({ onNext }) {
   return (
-    <div className="space-y-20">
+    <LearningModule
+      title="Bank Statements: What To Look For"
+      description="Learn to read your bank statement so you can spot charges, subscriptions, and opportunities to save."
+      headingLevel={3}
+    >
+    <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4">
 
       {/* 📄 Hero Section */}
       <section className="text-center">
@@ -17,7 +23,7 @@ export default function BankStatementModule({ onNext }) {
       </section>
 
       {/* 📊 Statement Parts */}
-      <section className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border-l-[6px] border-blue-600">
+      <section className="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500">
         <div className="flex items-center gap-3 text-blue-700 mb-4">
           <FaFileInvoiceDollar className="text-2xl" />
           <h2 className="text-3xl font-semibold">What’s Inside a Statement?</h2>
@@ -79,5 +85,6 @@ export default function BankStatementModule({ onNext }) {
       {/* 👉 Next Button */}
     
     </div>
+    </LearningModule>
   );
 }

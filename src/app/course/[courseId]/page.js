@@ -266,6 +266,7 @@ function ModuleContent({
   const ModuleComponent = module.component;
   const router = useRouter();
   const [isMarkingComplete, setIsMarkingComplete] = useState(false);
+  const titleId = `module-title-${module.id}`;
   
   const handleLastModule = async () => {
     await onComplete();
@@ -283,9 +284,9 @@ function ModuleContent({
   };
   
   return (
-    <div className="rounded-xl">
+    <article className="rounded-xl" aria-labelledby={titleId}>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold">{module.title}</h2>
+        <h2 id={titleId} className="text-2xl font-semibold">{module.title}</h2>
         {!isCompleted ? (
           <button
             onClick={handleMarkAsDone}
@@ -302,7 +303,7 @@ function ModuleContent({
         )}
       </div>
       
-      <div className="prose max-w-none">
+      <div className="prose max-w-none" role="region" aria-labelledby={titleId}>
         {/* Render the actual module component */}
         <ModuleComponent onNext={onNext} />
         
@@ -336,7 +337,7 @@ function ModuleContent({
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

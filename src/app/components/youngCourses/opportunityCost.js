@@ -3,6 +3,7 @@
 import { FaExchangeAlt, FaBalanceScale, FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import LearningModule from "../LearningModule";
 
 export default function OpportunityCostModule({ onNext }) {
   const [activeChoice, setActiveChoice] = useState(null);
@@ -38,24 +39,12 @@ export default function OpportunityCostModule({ onNext }) {
   };
 
   return (
+    <LearningModule
+      title="The Hidden Cost of Every Choice"
+      description="Every 'yes' means saying 'no' to something else. Let's uncover what you're really giving up."
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4">
-
-      {/* 🔁 Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center"
-      >
-        <div className="flex justify-center mb-4">
-          <FaExchangeAlt className="text-5xl text-blue-600" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-blue-700">
-          The Hidden Cost of Every Choice
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Every "yes" means saying "no" to something else. Let's uncover what you're really giving up.
-        </p>
-      </motion.section>
 
       {/* ⚖️ Core Concept */}
       <section className="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
@@ -137,5 +126,6 @@ export default function OpportunityCostModule({ onNext }) {
       {/* Next Button */}
     
     </div>
+    </LearningModule>
   );
 }

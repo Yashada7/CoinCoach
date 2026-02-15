@@ -27,16 +27,16 @@ export async function GET(request) {
     const userCollection = db.collection('users');
     
    const userData = await userCollection.findOne({ email });
-console.log('User data retrieved:', userData);
+    console.log('User data retrieved:', userData);
 
-// Check specifically for age
-console.log('User age type:', typeof userData.age, 'value:', userData.age);
-
-    
+    // Check if we actually found user data before accessing properties
     if (!userData) {
       console.log('User not found in database:', email);
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
+
+    // Safe logging for optional fields
+    console.log('User age type:', userData?.age ? typeof userData.age : 'undefined', 'value:', userData?.age);
     
     return NextResponse.json(userData);
   } catch (error) {
