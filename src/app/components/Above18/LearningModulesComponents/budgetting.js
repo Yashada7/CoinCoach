@@ -24,7 +24,7 @@ import { Progress } from "@/components/ui/progress";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function EnhancedBudgetingModule() {
-  const [completedSections, setCompletedSections] = useState([]);
+  const [completedSections, setCompletedSections] = useState(new Set());
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [expandedSection, setExpandedSection] = useState(null);
@@ -104,7 +104,7 @@ export default function EnhancedBudgetingModule() {
         await new Promise(resolve => setTimeout(resolve, 1000));
         // Mock data for demo
         const mockCompletedSections = [];
-        setCompletedSections(mockCompletedSections);
+        setCompletedSections(new Set(mockCompletedSections));
         setProgress((mockCompletedSections.length / TOTAL_SECTIONS) * 100);
       } catch (error) {
         console.error("Failed to fetch progress:", error);
@@ -117,13 +117,17 @@ export default function EnhancedBudgetingModule() {
   }, []);
 
   const markSectionCompleted = async (section) => {
-    if (!Array.isArray(completedSections)) return;
-    if (completedSections.includes(section)) return;
-    
-    const updatedSections = [...completedSections, section];
-    setCompletedSections(updatedSections);
-    const updatedProgress = (updatedSections.length / TOTAL_SECTIONS) * 100;
-    setProgress(updatedProgress);
+    if (!(completedSections instanceof Set)) return;
+    if (completedSections.has(section)) return;
+
+    setCompletedSections(prev => {
+      const next = new Set(prev);
+      next.add(section);
+      // update progress synchronously
+      const updatedProgress = (next.size / TOTAL_SECTIONS) * 100;
+      setProgress(updatedProgress);
+      return next;
+    });
 
     try {
       // Simulate API call
@@ -131,9 +135,9 @@ export default function EnhancedBudgetingModule() {
         uid: USER_ID,
         moduleId: MODULE_ID,
         moduleName: MODULE_NAME,
-        completedSections: updatedSections,
+        completedSections: Array.from(completedSections),
         totalSections: TOTAL_SECTIONS,
-        progress: updatedProgress
+        progress: (completedSections.size / TOTAL_SECTIONS) * 100
       });
     } catch (error) {
       console.error("Failed to update progress:", error);
@@ -597,14 +601,15 @@ export default function EnhancedBudgetingModule() {
         </Card>
 
         {/* Learning Sections */}
-        <div className="space-y-8">
+        <div className="space-y-8" data-cy="module-list">
           {sections.map((section, index) => {
-            const isCompleted = completedSections.includes(section.id);
+            const isCompleted = completedSections instanceof Set ? completedSections.has(section.id) : false;
             const isExpanded = expandedSection === section.id;
             
             return (
               <Card 
                 key={section.id}
+                data-cy={`module-card-${section.id}`}
                 className={`transition-all duration-300 hover:shadow-xl border-0 overflow-hidden ${
                   isCompleted ? 'ring-2 ring-green-200' : ''
                 }`}
@@ -640,10 +645,20 @@ export default function EnhancedBudgetingModule() {
                       </div>
                       <div className="flex items-center gap-3">
                         {isCompleted && (
-                          <div className="flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                          <div data-cy="completed-badge" className="flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
                             <Check className="h-4 w-4" />
                             Completed
                           </div>
+                        )}
+                        {/* persistent mark-complete button so Cypress can find it inside the card */}
+                        {!isCompleted && (
+                          <button
+                            data-cy="mark-complete"
+                            onClick={(e) => { e.stopPropagation(); markSectionCompleted(section.id); }}
+                            className="text-sm text-blue-600 hover:underline px-2 py-1 rounded"
+                          >
+                            Mark
+                          </button>
                         )}
                         <ChevronRight
                           className={`h-6 w-6 transition-transform duration-200 ${
@@ -667,6 +682,7 @@ export default function EnhancedBudgetingModule() {
                             Estimated reading time: 3-5 minutes
                           </div>
                           <Button 
+                            data-cy="mark-complete"
                             className={`bg-gradient-to-r ${section.gradient} hover:opacity-90 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105`}
                             onClick={(e) => {
                               e.stopPropagation();

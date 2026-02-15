@@ -23,7 +23,10 @@ const ModuleCard = ({ module, onClick }) => {
     null;
 
   return (
-    <Card className={`overflow-hidden shadow-md transition-all duration-300 h-full flex flex-col ${isRestricted ? 'opacity-60' : 'hover:shadow-lg'}`}>
+    <Card 
+      className={`overflow-hidden shadow-md transition-all duration-300 h-full flex flex-col ${isRestricted ? 'opacity-60' : 'hover:shadow-lg'}`}
+      data-cy={`module-card-${module.id || module.slug || module.title?.toLowerCase().replace(/\s+/g, '-')}`}
+    >
       <div className="relative">
         <img
           src={module.imageUrl || "/api/placeholder/400/200"}
@@ -40,7 +43,7 @@ const ModuleCard = ({ module, onClick }) => {
         
         {progress === 100 && (
           <div className="absolute top-2 left-2">
-            <Badge className="bg-green-600">
+            <Badge className="bg-green-600" data-cy="completed-badge">
               <CheckCircle2 className="w-3 h-3 mr-1" /> Completed
             </Badge>
           </div>
@@ -96,6 +99,7 @@ const ModuleCard = ({ module, onClick }) => {
           className="w-full justify-between border-t pt-2 text-blue-600" 
           onClick={() => onClick && onClick(module)}
           disabled={isRestricted}
+          data-cy={`open-module-${module.id || module.slug || module.title?.toLowerCase().replace(/\s+/g, '-')}`}
         >
           {isRestricted ? 'Age Restricted' : (progress > 0 ? 'Continue' : 'Start Learning')}
           <ChevronRight className="h-4 w-4" />
