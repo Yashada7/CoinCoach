@@ -3,6 +3,7 @@
 import { FaPiggyBank, FaChartLine, FaLightbulb,FaArrowRight } from "react-icons/fa";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import LearningModule from "../LearningModule";
 
 export default function SimpleVsCompoundInterest({ onNext }) {
   const interestStories = [
@@ -32,24 +33,12 @@ export default function SimpleVsCompoundInterest({ onNext }) {
   const [activeStory, setActiveStory] = useState(0);
 
   return (
+    <LearningModule
+      title="The Magic of Growing Money"
+      description={"Discover why compound interest is often called the '8th wonder of the world' and how it beats simple interest over time."}
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4 py-8">
-
-      {/* 🚀 Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center"
-      >
-        <div className="flex justify-center mb-4">
-          <FaPiggyBank className="text-5xl text-indigo-600" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-indigo-700">
-          The Magic of Growing Money
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Discover why compound interest is often called the "8th wonder of the world" and how it beats simple interest over time.
-        </p>
-      </motion.section>
 
       {/* 📊 Core Concept Cards */}
       <section className="grid md:grid-cols-2 gap-6">
@@ -187,5 +176,6 @@ export default function SimpleVsCompoundInterest({ onNext }) {
       {/* Next Button */}
      
     </div>
+    </LearningModule>
   );
 }

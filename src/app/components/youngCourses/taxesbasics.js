@@ -3,6 +3,7 @@
 import { FaLandmark, FaReceipt, FaPiggyBank, FaChartPie, FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import LearningModule from "../LearningModule";
 
 export default function BasicsOfTaxation({ onNext }) {
   const [activeTab, setActiveTab] = useState("income");
@@ -54,24 +55,12 @@ export default function BasicsOfTaxation({ onNext }) {
   ];
 
   return (
+    <LearningModule
+      title="Taxes Demystified"
+      description="Understanding how taxes work helps you become a smarter earner and citizen"
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4 py-8">
-
-      {/* 🏛️ Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center"
-      >
-        <div className="flex justify-center mb-4">
-          <FaLandmark className="text-5xl text-indigo-600" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-indigo-700">
-          Taxes Demystified
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Understanding how taxes work helps you become a smarter earner and citizen
-        </p>
-      </motion.section>
 
       {/* 💰 Tax Type Selector */}
       <section className="bg-white p-2 rounded-xl shadow-sm">
@@ -187,5 +176,6 @@ export default function BasicsOfTaxation({ onNext }) {
       {/* Next Button */}
    
     </div>
+    </LearningModule>
   );
 }
