@@ -76,33 +76,43 @@ export default function FinancialIndependenceModule2() {
 
       {/* Timeline Style Card Grid */}
       <div className="relative w-full max-w-5xl mt-16 px-6 mb-10">
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-amber-400 to-emerald-300 rounded-full"></div>
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 h-full w-1.5 bg-gradient-to-b from-amber-400 via-amber-500 to-emerald-300 rounded-full shadow-lg"></div>
         
         <div className="flex flex-col gap-12">
-          {roadmapSteps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex items-start ${index % 2 === 0 ? "justify-start" : "justify-end"}`}
-            >
-              {/* Icon Circle */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 -top-4 z-10">
-                <div className={`p-3 rounded-full shadow-xl ${step.bg}`}>
-                  {step.icon}
+          {roadmapSteps.map((step, index) => {
+            const bgGradients = [
+              'from-amber-300 to-amber-200',
+              'from-amber-400 to-amber-300',
+              'from-amber-500 to-amber-400',
+              'from-amber-600 to-amber-500',
+              'from-amber-700 to-amber-600',
+              'from-amber-800 to-amber-700'
+            ];
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className={`relative flex items-start ${index % 2 === 0 ? "justify-start" : "justify-end"} group`}
+              >
+                {/* Icon Circle */}
+                <div className="absolute left-1/2 transform -translate-x-1/2 -top-4 z-10">
+                  <div className={`p-3 rounded-full shadow-xl bg-gradient-to-br ${bgGradients[index]} border-2 border-white group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300`}>
+                    {step.icon}
+                  </div>
                 </div>
-              </div>
 
-              <Card className="w-full md:w-[42%] bg-white/70 backdrop-blur-md border-l-[8px] border-amber-500 shadow-xl rounded-xl px-6 py-5">
-                <CardContent>
-                  <h2 className="text-xl font-bold text-gray-800 mb-2">{step.title}</h2>
-                  <p className="text-gray-600">{step.description}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+                <Card className="w-full md:w-[42%] bg-gradient-to-br from-white to-blue-50 border-2 border-amber-200 shadow-lg hover:shadow-xl hover:-translate-y-1 rounded-xl px-6 py-5 transition-all duration-300">
+                  <CardContent>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h2>
+                    <p className="text-gray-600 text-sm">{step.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>

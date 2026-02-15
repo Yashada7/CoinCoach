@@ -3,6 +3,7 @@
 import { FaFire, FaPiggyBank, FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import LearningModule from "../LearningModule";
 
 export default function InflationImpactModule({ onNext }) {
   const [flippedIndex, setFlippedIndex] = useState(null);
@@ -37,24 +38,12 @@ export default function InflationImpactModule({ onNext }) {
   ];
 
   return (
+    <LearningModule
+      title="Inflation: The Silent Thief"
+      description="Your money loses value over time without you even spending it. Let's understand how this happens."
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4">
-
-      {/* 🔥 Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center"
-      >
-        <div className="flex justify-center mb-4">
-          <FaFire className="text-5xl text-red-600 animate-pulse" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-red-600">
-          Inflation: The Silent Thief
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Your money loses value over time without you even spending it. Let's understand how this happens.
-        </p>
-      </motion.section>
 
       {/* 📉 Core Concept */}
       <section className="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-500">
@@ -161,5 +150,6 @@ export default function InflationImpactModule({ onNext }) {
 
       
     </div>
+    </LearningModule>
   );
 }

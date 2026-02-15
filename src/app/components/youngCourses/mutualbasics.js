@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FaChartLine, FaPiggyBank, FaBalanceScale, FaArrowRight } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import LearningModule from "../LearningModule";
 
 export default function MutualFundsModule({ onNext }) {
   const [activeTab, setActiveTab] = useState("what");
@@ -56,24 +57,13 @@ export default function MutualFundsModule({ onNext }) {
   };
 
   return (
+    <LearningModule
+      title="Mutual Funds Made Simple"
+      description="Discover how mutual funds can help grow your money without needing to pick stocks yourself"
+      headingLevel={3}
+    >
     <div className="space-y-12 md:space-y-16 max-w-4xl mx-auto px-4 py-8">
-      {/* 🚀 Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center"
-      >
-        <div className="flex justify-center mb-4">
-          <FaChartLine className="text-5xl text-blue-600" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-blue-700">
-          Mutual Funds Made Simple
-        </h1>
-        <p className="mt-4 text-gray-700 leading-relaxed">
-          Discover how mutual funds can help grow your money without needing to pick stocks yourself
-        </p>
-      </motion.section>
-
+      
       {/* 📌 Navigation Tabs */}
       <div className="flex overflow-x-auto scrollbar-hide border-b">
         <button
@@ -250,5 +240,6 @@ export default function MutualFundsModule({ onNext }) {
     {/* Next Button */}
 
     </div>
+    </LearningModule>
   );
 }
