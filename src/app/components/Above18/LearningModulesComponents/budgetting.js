@@ -559,9 +559,22 @@ export default function EnhancedBudgetingModule() {
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-white font-semibold">Progress</span>
-                  <span className="text-white font-bold">
-                    {completedSections.length}/{TOTAL_SECTIONS} completed
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-white font-bold">
+                      {completedSections.size}/{TOTAL_SECTIONS} completed
+                    </span>
+                    {completedSections.size > 0 && (
+                      <Button
+                        onClick={resetProgress}
+                        variant="outline"
+                        size="sm"
+                        className="bg-transparent border-white border-opacity-30 text-white hover:bg-white hover:bg-opacity-10 text-xs"
+                      >
+                        <RotateCcw className="h-3 w-3 mr-1" />
+                        Reset Progress
+                      </Button>
+                    )}
+                  </div>
                 </div>
                 <Progress 
                   value={animatedProgress} 
