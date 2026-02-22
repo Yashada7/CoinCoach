@@ -17,11 +17,13 @@ import {
   Clock,
   DollarSign,
   BarChart3,
-  TrendingDown
+  TrendingDown,
+  RotateCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "../../auth/AuthContext";
 
 export default function EnhancedBudgetingModule() {
   const [completedSections, setCompletedSections] = useState(new Set());
@@ -29,11 +31,12 @@ export default function EnhancedBudgetingModule() {
   const [isLoading, setIsLoading] = useState(true);
   const [expandedSection, setExpandedSection] = useState(null);
   const [animatedProgress, setAnimatedProgress] = useState(0);
+  const { user } = useAuth();
   
   const MODULE_ID = "budgeting-basics";
   const MODULE_NAME = "Budgeting Basics";
   const TOTAL_SECTIONS = 4;
-  const USER_ID = "user123";
+  const USER_ID = user?.uid || "user123";
 
   const sections = [
     { 
@@ -99,48 +102,97 @@ export default function EnhancedBudgetingModule() {
     setCompletedSections([]);
     
     const fetchProgress = async () => {
-      try {
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        // Mock data for demo
+      if (user) {
+        try {
+          const response = await fetch(`/api/progress?uid=${user.uid}`);
+          const data = await response.json();
+          
+          if (data.modules && data.modules[MODULE_ID]) {
+            const courseProgress = data.modules[MODULE_ID];
+            setCompletedSections(new Set(courseProgress.completedSections || []));
+            setProgress(courseProgress.progress || 0);
+          }
+        } catch (error) {
+          console.error("Failed to fetch progress:", error);
+        }
+      } else {
+        // Mock data for demo when no user
         const mockCompletedSections = [];
         setCompletedSections(new Set(mockCompletedSections));
         setProgress((mockCompletedSections.length / TOTAL_SECTIONS) * 100);
-      } catch (error) {
-        console.error("Failed to fetch progress:", error);
-      } finally {
-        setIsLoading(false);
       }
+      
+      setIsLoading(false);
     };
     
     fetchProgress();
-  }, []);
+  }, [user]);
 
   const markSectionCompleted = async (section) => {
     if (!(completedSections instanceof Set)) return;
     if (completedSections.has(section)) return;
 
-    setCompletedSections(prev => {
-      const next = new Set(prev);
-      next.add(section);
-      // update progress synchronously
-      const updatedProgress = (next.size / TOTAL_SECTIONS) * 100;
-      setProgress(updatedProgress);
-      return next;
-    });
+    const newCompletedSections = new Set(completedSections);
+    newCompletedSections.add(section);
+    const updatedProgress = (newCompletedSections.size / TOTAL_SECTIONS) * 100;
 
-    try {
-      // Simulate API call
-      console.log("Progress updated:", {
-        uid: USER_ID,
-        moduleId: MODULE_ID,
-        moduleName: MODULE_NAME,
-        completedSections: Array.from(completedSections),
-        totalSections: TOTAL_SECTIONS,
-        progress: (completedSections.size / TOTAL_SECTIONS) * 100
-      });
-    } catch (error) {
-      console.error("Failed to update progress:", error);
+    setCompletedSections(newCompletedSections);
+    setProgress(updatedProgress);
+
+    if (user) {
+      try {
+        // Save progress to the server
+        await fetch('/api/progress', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            uid: user.uid,
+            moduleId: MODULE_ID,
+            moduleName: MODULE_NAME,
+            completedSections: Array.from(newCompletedSections),
+            totalSections: TOTAL_SECTIONS,
+            progress: updatedProgress
+          }),
+        });
+      } catch (error) {
+        console.error("Failed to update progress:", error);
+      }
+    }
+  };
+
+  const resetProgress = async () => {
+    // Confirm reset
+    if (!window.confirm("Are you sure you want to reset your progress? This will clear all completed sections and you'll need to start over.")) {
+      return;
+    }
+
+    setCompletedSections(new Set());
+    setProgress(0);
+    setExpandedSection(null);
+
+    if (user) {
+      try {
+        // Call API to reset progress
+        await fetch('/api/progress', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            uid: user.uid,
+            moduleId: MODULE_ID,
+            moduleName: MODULE_NAME,
+            completedSections: [],
+            totalSections: TOTAL_SECTIONS,
+            progress: 0,
+            reset: true
+          }),
+        });
+      } catch (error) {
+        console.error("Failed to reset progress:", error);
+      }
     }
   };
 
@@ -559,9 +611,22 @@ export default function EnhancedBudgetingModule() {
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-white font-semibold">Progress</span>
-                  <span className="text-white font-bold">
-                    {completedSections.length}/{TOTAL_SECTIONS} completed
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-white font-bold">
+                      {completedSections.size}/{TOTAL_SECTIONS} completed
+                    </span>
+                    {completedSections.size > 0 && (
+                      <Button
+                        onClick={resetProgress}
+                        variant="outline"
+                        size="sm"
+                        className="bg-transparent border-white border-opacity-30 text-white hover:bg-white hover:bg-opacity-10 text-xs"
+                      >
+                        <RotateCcw className="h-3 w-3 mr-1" />
+                        Reset Progress
+                      </Button>
+                    )}
+                  </div>
                 </div>
                 <Progress 
                   value={animatedProgress} 
@@ -715,7 +780,7 @@ export default function EnhancedBudgetingModule() {
         </div>
 
         {/* Completion Celebration */}
-        {completedSections.length === TOTAL_SECTIONS && (
+        {completedSections.size === TOTAL_SECTIONS && (
           <Card className="mt-12 bg-gradient-to-r from-green-500 to-emerald-500 text-white border-0 shadow-2xl">
             <CardContent className="p-8 sm:p-12 text-center">
               <div className="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -738,21 +803,21 @@ export default function EnhancedBudgetingModule() {
         )}
 
         {/* Next Steps */}
-        {completedSections.length > 0 && completedSections.length < TOTAL_SECTIONS && (
+        {completedSections.size > 0 && completedSections.size < TOTAL_SECTIONS && (
           <Card className="mt-12 bg-gradient-to-r from-blue-500 to-indigo-500 text-white border-0">
             <CardContent className="p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-bold mb-2">Keep Going! 🚀</h3>
                   <p className="text-blue-100">
-                    You're {completedSections.length} out of {TOTAL_SECTIONS} sections complete. 
+                    You're {completedSections.size} out of {TOTAL_SECTIONS} sections complete. 
                     You're making great progress!
                   </p>
                 </div>
                 <Button 
                   className="bg-white text-blue-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold flex items-center gap-2"
                   onClick={() => {
-                    const nextSection = sections.find(s => !completedSections.includes(s.id));
+                    const nextSection = sections.find(s => !completedSections.has(s.id));
                     if (nextSection) {
                       setExpandedSection(nextSection.id);
                     }
